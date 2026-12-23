@@ -1,0 +1,9 @@
+alloy_id,name,type,c,mn,si,cr,ni,mo,n,nb,cu,value_basis,source
+SS304,AISI 304 (UNS S30400),base,0.045,1.50,0.50,18.50,8.60,0.20,0.05,,0.20,typical,"ASTM A240/A240M typical chemistry; N per Lippold & Kotecki (2005)"
+SS304L,AISI 304L (UNS S30403),base,0.022,1.50,0.50,18.50,9.40,0.20,0.05,,0.20,typical,"ASTM A240/A240M typical chemistry; N per Lippold & Kotecki (2005)"
+SS316L,AISI 316L (UNS S31603),base,0.022,1.50,0.50,17.00,11.50,2.25,0.05,,0.20,typical,"ASTM A240/A240M typical chemistry; N per Lippold & Kotecki (2005)"
+A36,ASTM A36 Mild Carbon Steel (UNS K02600),base,0.160,0.90,0.25,,,,,,,typical,"ASTM A36/A36M typical structural steel chemistry (unreported alloy elements left blank)"
+ER308L,AWS ER308L (UNS S30883),filler,0.022,1.70,0.45,20.00,10.00,0.15,,,0.10,typical,"AWS A5.9/A5.9M typical chemistry (N unspecified; assumed 0.04 wt% in calculation per Lippold & Kotecki 2005)"
+ER309L,AWS ER309L (UNS S30983),filler,0.022,1.70,0.45,24.00,12.50,0.20,,,0.10,typical,"AWS A5.9/A5.9M typical chemistry (N unspecified; assumed 0.04 wt% in calculation per Lippold & Kotecki 2005)"
+ER316L,AWS ER316L (UNS S31683),filler,0.022,1.70,0.45,19.20,12.00,2.50,,,0.10,typical,"AWS A5.9/A5.9M typical chemistry (N unspecified; assumed 0.04 wt% in calculation per Lippold & Kotecki 2005)"
+ER312,AWS ER312 (UNS S31380),filler,0.100,1.70,0.45,29.50,9.20,0.15,,,0.10,typical,"AWS A5.9/A5.9M typical chemistry (N unspecified; assumed 0.04 wt% in calculation per Lippold & Kotecki 2005)"

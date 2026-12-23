@@ -1,0 +1,7 @@
+case_id,creq_s,nieq_s,creq_wrc,nieq_wrc,region,fn_predicted,fn_measured,recommended_filler
+TC-01,20.4125,11.267,19.715,11.484,Austenite + Ferrite (A+F),9.53,9.0,ER308L
+TC-02,20.4813,11.335,19.7875,11.5012,Austenite + Ferrite (A+F),9.75,9.5,ER308L
+TC-03,21.6625,13.33,20.965,13.5125,Austenite + Ferrite (A+F),7.4,7.0,ER316L
+TC-04,20.3862,12.1995,19.745,12.3902,Austenite + Ferrite (A+F),6.57,4.3,ER309L
+TC-05,21.58,12.9985,20.8825,13.1982,Austenite + Ferrite (A+F),8.09,7.5,ER316L
+TC-06,24.2012,11.5275,23.56,11.9912,Austenite + Ferrite (A+F),27.68,28.0,ER309L

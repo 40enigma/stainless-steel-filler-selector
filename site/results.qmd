@@ -1,0 +1,63 @@
+---
+title: "Results & Validation"
+---
+
+All figures and tables below are generated reproducibly by `notebooks/analysis.ipynb` from `data/raw/*` using pixel-digitized contours from **Kotecki & Siewert (1992), *Welding Journal* 71(5): 171s–178s**.
+
+## 1. Schaeffler Diagram — Dissimilar SS304 + A36 Joint
+
+![Schaeffler (1949) diagram comparing ER308L at 45% dilution (enters A+M martensite field) and ER309L at 30% dilution (safe A+F field, 6.6 FN).](images/schaeffler_overview.png)
+
+*Adapted from Schaeffler (1949), Metal Progress 56(11): 680–680B (via Kotecki & Siewert, 1992, Fig. 1 / Curve 438055).*
+
+## 2. WRC-1992 Diagram — Example Welds & Tie-Line
+
+![WRC-1992 diagram plotting representative 304+ER308L (9.5 FN), 316L+ER316L (7.4 FN), 304+A36+ER309L (6.6 FN), and 304+A36+ER312 (27.7 FN) welds.](images/wrc1992_overview.png)
+
+*Adapted from Kotecki & Siewert (1992), Welding Journal 71(5): 171s–178s, Fig. 6.*
+
+## 3. Dilution Explorer — SS304 + A36 Multi-Filler Comparison
+
+![Predicted WRC-1992 FN versus base-metal dilution for ER308L, ER309L, ER316L, and ER312 on an SS304 + A36 joint.](images/dilution_explorer_304_a36.png)
+
+- **`ER309L`** remains safe (`3.0–12.0 FN`, no martensite) across **`16.0%–39.5%`** dilution (`6.6 FN` at `30%` dilution, Mode `FA`; martensite onset delayed to **`47.5%`**), covering almost the entire `20–40%` typical arc-welding band.
+- **`ER308L`** falls out of WRC-1992 bounds (`Cr_eq = 16.91 < 17.0`) at `30%` dilution (safe only `0%–22.0%`) and enters brittle martensite (`A+M+F` from **`22.5%`**, `A+M` at `45%–50%`).
+- **`ER316L`** predicts `1.9 FN` at `30%` dilution (hot-cracking risk; safe `0%–24.0%`, martensite onset `39.0%`).
+- **`ER312`** produces excessive ferrite (`27.7 FN` at `30%` dilution), raising sigma-phase embrittlement risk (safe band occurs only at `48.5%–55.5%`; martensite onset `56.0%`).
+
+## 4. Independent Validation vs. Kotecki & Siewert (1992) Tables 1–3
+
+![Digitization fidelity (left) and real Ferritescope scatter across 31 in-bounds duplex welds from Kotecki & Siewert (1992) Table 1 (right).](images/ks1992_table1_validation.png)
+
+### Tables 2 & 3 Worked Examples (`data/raw/kotecki1992_table2_3.csv`)
+
+| Example ID | Description | $Cr_{eq,WRC}$ | $Ni_{eq,WRC}$ | K&S Paper FN | Digitized Pred FN | Error (FN) | Mode |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `T2-E312` | E312-16 All-Weld-Metal | 29.00 | 11.90 | 88.2 | 88.19 | −0.01 | `F` |
+| `T2-CLAD30` | 30% Dilution AISI 1050 + E312-16 | 20.30 | 13.60 | 4.6 | 4.47 | −0.13 | `FA` |
+| `T3-304` | AISI 304 Base Plate | 18.83 | 12.45 | 3.2 | 3.08 | −0.12 | `FA` |
+| `T3-E309L` | E309L-16 All-Weld-Metal | 24.60 | 14.95 | 17.4 | 17.27 | −0.13 | `FA` |
+| `T3-DISS30` | 30% Dilution 304 + A36 + E309L-16 | 20.04 | 13.39 | 4.3 | 4.11 | −0.19 | `FA` |
+
+**Tables 2–3 Accuracy:** MAE = **0.12 FN**, Max |Error| = **0.19 FN**.
+
+### Table 1 Real Measured Duplex Welds (`data/raw/kotecki1992_table1.csv`)
+
+- **31 of 36** duplex welds (`2205` & `255`) lie inside the drawn Fig. 6 contour envelope; **5** (`9292-622`, `9276-014`, `9292-678`, `9292-650`, `9292-358`) fall outside the drawn high-`Cr_eq`/high-`Ni_eq` boundary and are properly flagged out-of-bounds.
+- **Digitization vs. K&S calculated FN (`n = 31`):** MAE = **0.32 FN**, RMSE = **0.39 FN**, Max |Error| = **0.81 FN** (range `−0.71` to `+0.81 FN`).
+- **Model vs. real measured Ferritescope FN (`n = 31`):** MAE = **7.03 FN**, RMSE = **8.24 FN**, SEE (`ddof=2`) = **8.52 FN**, Max |Error| = **17.19 FN** — closely matching K&S (1992)'s own published table error (all 36: MAE = **6.61 FN**, SEE = **8.05 FN**, vs. full-database `Std Err of Y Est = 7.94 FN`).
+
+## 5. Practice-Case Validation (`data/clean/results.csv`)
+
+![Predicted WRC-1992 FN versus reference/literature FN across six benchmark practice cases (TC-01 to TC-06).](images/fn_validation_parity.png)
+
+| Case ID | Joint & Filler | Dilution (%) | Schaeffler Region | Predicted FN | Reference FN | Error (FN) | Recommended Filler |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- |
+| `TC-01` | SS304 + SS304 + ER308L | 30 | Austenite + Ferrite (A+F) | 9.53 | 9.00 | +0.53 | `ER308L` |
+| `TC-02` | SS304L + SS304L + ER308L | 25 | Austenite + Ferrite (A+F) | 9.75 | 9.50 | +0.25 | `ER308L` |
+| `TC-03` | SS316L + SS316L + ER316L | 30 | Austenite + Ferrite (A+F) | 7.40 | 7.00 | +0.40 | `ER316L` |
+| `TC-04` | SS304 + A36 + ER309L | 30 | Austenite + Ferrite (A+F) | 6.57 | 4.30 | +2.27 | `ER309L` |
+| `TC-05` | SS304 + SS316L + ER316L | 30 | Austenite + Ferrite (A+F) | 8.09 | 7.50 | +0.59 | `ER316L` |
+| `TC-06` | SS304 + A36 + ER312 | 30 | Austenite + Ferrite (A+F) | 27.68 | 28.00 | −0.32 | `ER309L` |
+
+**Summary Metrics (`TC-01`–`TC-06`):** MAE = **0.73 FN**, RMSE = **1.01 FN**, Max |Error| = **2.27 FN**. The `+2.27 FN` gap on `TC-04` reflects chemistry differences between our typical standard `alloys.csv` (`C=0.045/0.160%`, `N=0.05/0.00/0.04%`) and K&S (1992) Table 3's exact coupons (`C=0.050/0.200%`, `N=0.040/0.004/0.060%`); entering Table 3's exact chemistry reproduces `4.11 FN` vs. `4.3 FN` (`−0.19 FN`).

@@ -1,0 +1,56 @@
+---
+title: "Theory & Equations"
+---
+
+## 1. Equivalent Composition Equations
+
+All chemical compositions are entered in weight percent (`wt%`). Missing/unreported elements are kept blank in CSV tables and imputed only in memory (documented in `data/data_dictionary.md`).
+
+### Schaeffler (1949) Constitution Diagram
+
+$$Cr_{eq} = Cr + Mo + 1.5\,Si + 0.5\,Nb$$
+
+$$Ni_{eq} = Ni + 30\,C + 0.5\,Mn$$
+
+Schaeffler (1949) spans $Cr_{eq} \in [0, 40]$ and $Ni_{eq} \in [0, 30]$ and is essential for detecting **martensite-containing regions** (`M`, `A+M`, `M+F`, `A+M+F`), which WRC-1992 does not map. Polygon vertices in `data/raw/schaeffler_regions_raw.csv` are pixel-digitized from **Kotecki & Siewert (1992), Fig. 1 (Curve 438055)** and tile $[0, 40] \times [0, 30]$ exactly (area = `1200.0`, zero gaps, zero overlaps).
+
+### WRC-1992 Constitution Diagram (Kotecki & Siewert, 1992)
+
+$$Cr_{eq} = Cr + Mo + 0.7\,Nb$$
+
+$$Ni_{eq} = Ni + 35\,C + 20\,N + 0.25\,Cu$$
+
+WRC-1992 covers $Cr_{eq} \in [17, 31]$ and $Ni_{eq} \in [9, 18]$ from **0 to 100 FN** inside the finite contour envelope drawn in Kotecki & Siewert (1992), Fig. 6. Iso-FN slopes rotate strongly with ferrite content (from `dCr/dNi ≈ 0.825` at `2 FN` to `2.090` at `100 FN`). The diagram accounts for nitrogen (a potent austenite stabilizer) and copper, omits manganese, and maps four solidification modes separated by curved dash-dot boundaries (`A/AF` = `0 FN`, `AF/FA`, `FA/F`):
+
+| Mode | Region on Fig. 6 | Solidification Behaviour | Hot-Cracking Sensitivity |
+| --- | --- | --- | --- |
+| **A** | Above/left of `A/AF` (`0 FN`) | Fully primary austenite | High risk |
+| **AF** | Between `A/AF` and `AF/FA` | Primary austenite + intercellular ferrite | Moderate–high risk |
+| **FA** | Between `AF/FA` and `FA/F` | Primary ferrite transforming to austenite | Lowest risk (preferred) |
+| **F** | Below/right of `FA/F` | Fully primary ferrite | Low hot-cracking risk; embrittlement concern at high FN |
+
+*Note:* Classification in this app interpolates directly against the digitized Fig. 6 boundary curves rather than fixed constant `Cr_eq/Ni_eq` ratios.
+
+## 2. Weld-Metal Dilution Model
+
+For base-metal dilution fraction $D \in [0, 1]$:
+
+$$\mathrm{Weld}_i = D \times \frac{1}{2}(\mathrm{Base1}_i + \mathrm{Base2}_i) + (1 - D) \times \mathrm{Filler}_i$$
+
+Typical arc-welding dilution falls in **20%–40%**. Because carbon steel (`A36`) contributes zero Cr/Ni and elevated C, increasing dilution shifts the weld composition toward lower $Cr_{eq}$ and higher martensite risk.
+
+## 3. Metallurgical Risk Thresholds
+
+Following Lippold & Kotecki (2005), default thresholds in the app are configurable in the sidebar:
+
+- **Low-ferrite / hot-cracking limit:** `FN < 3.0 FN` (primary austenitic welds risk solidification cracking).
+- **High-ferrite / toughness & sigma-phase limit:** `FN > 12.0 FN` (excessive delta-ferrite reduces toughness/corrosion resistance and accelerates sigma-phase formation in 550–900 °C service).
+- **Martensite risk:** Any point in Schaeffler regions `M`, `A+M`, `M+F`, or `A+M+F`.
+
+## 4. Assumed Nitrogen Policy
+
+Standard AWS A5.9 datasheets often omit nitrogen (`N`). Because $N$ carries a factor of `20` in WRC-1992 $Ni_{eq}$, leaving `N = 0` artificially inflates predicted FN by several units. When blank in memory:
+
+- Stainless filler wires (`ER308L`, `ER309L`, `ER316L`, `ER312`): **0.04 wt%** assumed (Lippold & Kotecki, 2005).
+- Austenitic stainless base metals (`SS304`, `SS304L`, `SS316L`): **0.05 wt%** typical/assumed.
+- Carbon steel (`A36`): **0.00 wt%** assumed (residual N ≈ `0.004 wt%` per K&S 1992 Table 3 shifts `Ni_eq` by only `+0.08`).

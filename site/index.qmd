@@ -1,0 +1,34 @@
+---
+title: "Stainless Steel Filler Selector (Schaeffler & WRC-1992)"
+subtitle: "MME-429(L) Materials Engineering Lab-VI — Group 4 Open-Ended Lab"
+---
+
+## Project Overview & Aim
+
+Selecting the wrong filler wire for stainless steel welds—especially dissimilar stainless-to-carbon-steel joints—causes costly weld failures: solidification (hot) cracking when delta-ferrite is too low, brittle martensite and hydrogen cracking when chromium and nickel are over-diluted, or toughness loss and sigma-phase embrittlement when ferrite is excessive.
+
+This project delivers a reproducible engineering pipeline and interactive **Streamlit web application** that:
+
+1. Computes **Schaeffler (1949)** and **WRC-1992 (Kotecki & Siewert, 1992)** chromium and nickel equivalents from base-metal and filler chemistries (`wt%`) at any base-metal dilution ($0\text{–}100\%$).
+2. Classifies weld microstructure into the seven Schaeffler phase fields (`A`, `A+F`, `F`, `M`, `A+M`, `M+F`, `A+M+F`) using exact point-in-polygon geometry pixel-digitized from **Kotecki & Siewert (1992), Fig. 1 (Curve 438055)**.
+3. Predicts **Ferrite Number (FN)** and solidification mode (`A`, `AF`, `FA`, `F`) across the WRC-1992 iso-FN diagram (`0–100 FN`, $Cr_{eq} \in [17, 31]$, $Ni_{eq} \in [9, 18]$) pixel-digitized from **Kotecki & Siewert (1992), Fig. 6**, flagging out-of-bounds points explicitly.
+4. Sweeps dilution from `0%` to `100%` to report the **Safe Dilution Window** in words and identify martensite onset.
+5. Compares standard AWS A5.9 fillers (**ER308L, ER309L, ER316L, ER312**) and recommends the safest option with a written engineering justification.
+6. Exports downloadable **Filler Selection Sheets** (PDF, print-ready HTML, Markdown, and CSV).
+
+::: {.callout-important}
+### Applicability & Limitations
+Valid for standard arc-welding processes only (`SMAW`, `GTAW`, `GMAW`, `FCAW`, `SAW`) — **not** for rapid-cooling processes such as laser or electron beam welding. Accuracy depends on actual chemical composition and nitrogen pickup; always confirm weld-metal Ferrite Number experimentally using a calibrated magnetic gauge (e.g., Ferritescope per AWS A4.2M / ISO 8249).
+:::
+
+## Quick Links
+
+- **Interactive Web App:** `[Insert Streamlit Community Cloud URL from docs/2_URL.txt]`
+- **Source Repository:** `[Insert GitHub Repository URL from docs/2_URL.txt]`
+- **Theory & Equations:** [theory.qmd](theory.qmd)
+- **Validation & Case Studies:** [results.qmd](results.qmd)
+- **Team & Citations:** [about.qmd](about.qmd)
+
+## Key Finding Highlight
+
+For a dissimilar **SS304 pipe to A36 carbon-steel flange** joint at **30% dilution**, `ER309L` lands in `Austenite + Ferrite (A+F)` with **6.6 FN** (Mode `FA`, zero martensite, safe dilution window **16.0%–39.5%**), whereas `ER308L` drops below the WRC-1992 lower bound (`Cr_eq = 16.91 < 17.0`) and enters brittle martensite (`A+M+F` from **22.5%** dilution, `A+M` at **45%–50%**). Digitized Fig. 6 contours reproduce Kotecki & Siewert (1992) Tables 2–3 to **MAE = 0.12 FN** (max error `0.19 FN`).

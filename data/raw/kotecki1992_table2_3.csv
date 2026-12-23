@@ -1,0 +1,8 @@
+example_id,description,c,mn,si,cr,ni,mo,n,nb,cu,creq_wrc_paper,nieq_wrc_paper,fn_paper,source
+T2-1050,AISI 1050 Base Plate,0.500,0.30,0.02,,,,0.004,,,0.00,17.58,,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 2"
+T2-E312,E312-16 All-Weld-Metal,0.060,1.20,0.60,29.00,8.60,,0.060,,,29.00,11.90,88.2,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 2"
+T2-CLAD30,30% Dilution AISI 1050 + E312-16,0.192,0.93,0.43,20.30,6.02,,0.043,,,20.30,13.60,4.6,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 2"
+T3-304,AISI 304 Base Plate,0.050,1.60,0.40,18.75,9.90,0.08,0.040,,,18.83,12.45,3.2,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 3"
+T3-A36,ASTM A36 Base Plate,0.200,0.80,0.20,,,,0.004,,,0.00,7.08,,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 3"
+T3-E309L,E309L-16 All-Weld-Metal,0.030,1.40,0.60,24.40,12.70,0.20,0.060,,,24.60,14.95,17.4,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 3"
+T3-DISS30,30% Dilution 304 + A36 + E309L-16,0.059,1.34,0.51,19.89,10.38,0.15,0.049,,,20.04,13.39,4.3,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 3"

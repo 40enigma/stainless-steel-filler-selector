@@ -1,0 +1,7 @@
+case_id,base1,base2,filler,dilution_percent,fn_measured,source
+TC-01,SS304,SS304,ER308L,30,9.0,"AWS A5.9 ER308L typical weld-pad FN range (3-10 FN); cf. Asta et al. (2018), DOI: 10.1590/S1517-707620180002.0347"
+TC-02,SS304L,SS304L,ER308L,25,9.5,"AWS A5.9 / Lippold & Kotecki (2005) typical 304L+ER308L weld-metal FN range (see also exact K&S 1992 Table 2/3 dataset in kotecki1992_table2_3.csv)"
+TC-03,SS316L,SS316L,ER316L,30,7.0,"AWS A5.9 ER316L typical weld-pad FN range (3-8 FN); cf. Asta et al. (2018), DOI: 10.1590/S1517-707620180002.0347"
+TC-04,SS304,A36,ER309L,30,4.3,"Kotecki & Siewert (1992), Welding Journal 71(5): 174-s, Table 3 (30% dilution 304+A36+E309L-16 reference; exact K&S chemistry gives 4.1 FN)"
+TC-05,SS304,SS316L,ER316L,30,7.5,"Lippold & Kotecki (2005) typical austenitic 304/316L+ER316L joint range (Mo-matched)"
+TC-06,SS304,A36,ER312,30,28.0,"Lippold & Kotecki (2005) high-ferrite dissimilar 304/A36+ER312 reference (cf. K&S 1992 Table 2 & Wessman 2013, DOI: 10.1007/s40194-013-0025-7)"

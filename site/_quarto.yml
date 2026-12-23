@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Stainless Steel Filler Selector"
+  description: "MME-429(L) Group 4 — Schaeffler (1949) and WRC-1992 Constitution Diagram Web App & Analysis"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: theory.qmd
+        text: Theory & Equations
+      - href: results.qmd
+        text: Results & Validation
+      - href: about.qmd
+        text: Team & References
+  page-footer:
+    left: "MME-429(L) Materials Engineering Lab-VI — Group 4"
+    right: "Diagrams adapted from Schaeffler (1949) and Kotecki & Siewert (1992)"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: false
+    number-sections: false

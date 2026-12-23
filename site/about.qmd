@@ -1,0 +1,32 @@
+---
+title: "Team, Data Provenance & References"
+---
+
+## Group 4 Team Roles (MME-429(L) Materials Engineering Lab-VI)
+
+Roles follow Group 4 Section 2 of the MME-429(L) Open-Ended Lab manual verbatim:
+
+| Student | Responsibility | Member |
+| --- | --- | --- |
+| **Student A** | Composition database and equivalents | `[Name / Roll No.]` |
+| **Student B** | Digitizing the diagrams, region and FN lookup | `[Name / Roll No.]` |
+| **Student C** | Streamlit app | `[Name / Roll No.]` |
+| **Student D** | Website, report, user manual, README | `[Name / Roll No.]` |
+
+## Reproducibility & Data Integrity
+
+- Raw data tables in `data/raw/` are never edited by code.
+- `notebooks/analysis.ipynb` is the sole generator of `data/clean/*`.
+- All diagrams are programmatically redrawn from pixel-digitized CSV coordinates (`Kotecki & Siewert, 1992`, AWS *Welding Journal* archive PDF) and carry explicit attribution captions (`Adapted from Schaeffler (1949)` / `Adapted from Kotecki & Siewert (1992)`); no copyrighted raster scans are committed.
+- Missing elements remain blank in CSVs and are imputed only in memory with explicit disclosure.
+
+## References
+
+1. Schaeffler, A. L. (1949). *Constitution Diagram for Stainless Steel Weld Metal.* Metal Progress, 56(11), 680–680B.
+2. DeLong, W. T. (1974). *Ferrite in Austenitic Stainless Steel Weld Metal.* Welding Journal, 53(7), 273s–286s.
+3. Siewert, T. A., McCowan, C. N., & Olson, D. L. (1988). *Ferrite Number Prediction to 100 FN in Stainless Steel Weld Metal.* Welding Journal, 67(12), 289s–298s.
+4. Kotecki, D. J., & Siewert, T. A. (1992). *WRC-1992 Constitution Diagram for Stainless Steel Weld Metals: A Modification of the WRC-1988 Diagram.* Welding Journal, 71(5), 171s–178s.
+5. Lippold, J. C., & Kotecki, D. J. (2005). *Welding Metallurgy and Weldability of Stainless Steels.* John Wiley & Sons (ISBN 978-0-471-47379-4).
+6. Wessman, S. (2013). *Evaluation of the WRC 1992 diagram using computational thermodynamics.* Welding in the World, 57(3), 305–313. DOI: `10.1007/s40194-013-0025-7`.
+7. Asta, E., Ríos, J. C., & Cambiasso, F. (2018). *Análisis comparativo en la determinación de ferrita delta para aceros inoxidables austeníticos.* Matéria (Rio de Janeiro), 23(2), e-12067. DOI: `10.1590/S1517-707620180002.0347`.
+8. Standards: ASTM A240/A240M, ASTM A36/A36M, AWS A5.9/A5.9M, and AWS A4.2M / ISO 8249.
