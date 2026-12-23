@@ -36,6 +36,7 @@ def _md_to_html_inline(text: str) -> str:
     escaped = html.escape(text)
     escaped = re.sub(r"\$\$(.*?)\$\$", r"<i>\1</i>", escaped)
     escaped = re.sub(r"\$([^$]+)\$", r"<i>\1</i>", escaped)
+    escaped = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" color="#1d4ed8">\1</a>', escaped)
     escaped = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
     escaped = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<i>\1</i>", escaped)
     escaped = re.sub(r"`([^`]+)`", r"<font name='Courier'>\1</font>", escaped)
