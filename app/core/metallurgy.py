@@ -719,7 +719,7 @@ def compute_dilution_sweep(
 def _short_window_str(intervals: Sequence[Tuple[float, float]]) -> str:
     if not intervals:
         return "None"
-    return ", ".join(f"{lo:.0f}–{hi:.0f}%" for lo, hi in intervals)
+    return ", ".join(f"{lo:.1f}–{hi:.1f}%" for lo, hi in intervals)
 
 
 def compare_and_recommend_fillers(
@@ -761,7 +761,7 @@ def compare_and_recommend_fillers(
             process=process,
         )
         sweep = compute_dilution_sweep(
-            base1, base2, fcomp, classifier, fn_min=fn_min, fn_max=fn_max, step_pct=1.0
+            base1, base2, fcomp, classifier, fn_min=fn_min, fn_max=fn_max, step_pct=0.5
         )
 
         # Multi-criteria engineering ranking (lower tuple = better)
@@ -912,7 +912,7 @@ def compare_and_recommend_fillers(
         fn_t = f"{e['fn_pred']:.1f} FN" if (e["wrc_in_bounds"] and e["fn_pred"] is not None) else "out of WRC-1992 bounds"
         note = f"`{e['filler']}` ({e['region']}, {fn_t}"
         if e["martensite_onset_pct"] is not None and dissimilar_cs:
-            note += f", martensite from {e['martensite_onset_pct']:.0f}% dilution"
+            note += f", martensite from {e['martensite_onset_pct']:.1f}% dilution"
         note += f" — {e['risk_status']})"
         alt_notes.append(note)
 

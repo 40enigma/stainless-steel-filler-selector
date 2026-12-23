@@ -560,8 +560,13 @@ def plot_wrc1992_plotly(
         borderwidth=1,
     )
 
+    title_txt = (
+        f"WRC-1992 Constitution Diagram — Weld: {fn_txt} (Mode {mode_txt})"
+        if in_b
+        else "WRC-1992 Constitution Diagram — Weld: Outside bounds (check Schaeffler)"
+    )
     fig.update_layout(
-        title=f"WRC-1992 Constitution Diagram — Weld: {fn_txt} (Mode {mode_txt})",
+        title=title_txt,
         xaxis=dict(
             title="Chromium Equivalent, Cr_eq = Cr + Mo + 0.7 Nb (wt% eq.)",
             range=[17, 31],

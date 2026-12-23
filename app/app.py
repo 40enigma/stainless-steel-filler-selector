@@ -604,9 +604,11 @@ def main() -> None:
 
         def _highlight_rec(row: pd.Series) -> List[str]:
             if row["Recommendation Verdict"] == "RECOMMENDED":
-                return ["background-color: #dcfce7; font-weight: 600"] * len(row)
+                return ["background-color: #dcfce7; color: #0f172a; font-weight: 600"] * len(row)
             if row["Recommendation Verdict"] == "NOT RECOMMENDED":
-                return ["background-color: #fee2e2"] * len(row)
+                return ["background-color: #fee2e2; color: #0f172a"] * len(row)
+            if "AVOID" in str(row["Recommendation Verdict"]):
+                return ["background-color: #fef3c7; color: #0f172a"] * len(row)
             return [""] * len(row)
 
         styled = rec_res["comparison_df"].style.apply(_highlight_rec, axis=1)
