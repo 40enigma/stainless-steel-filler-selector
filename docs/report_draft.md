@@ -1,13 +1,17 @@
 # Stainless Steel Filler Selector Using Schaeffler (1949) and WRC-1992 Constitution Diagrams
 
-**Course:** MME-429(L) Materials Engineering Lab-VI — Open-Ended Lab  
+**Course:** MME-429(L) Materials Engineering Lab-VI — Open-Ended Lab (Experiment 12)  
+**Submitted to:** Dr. Muhammad Tauseef Tanvir / Dr. Zafar Iqbal  
+**Lab Instructors:** Adnan Mahmood & Asadullah Haider  
 **Group:** Group 4  
 **Team Members (Group 4 §2 Roles):**  
-- **Student A** (Composition database and equivalents): `[Name / Roll No.]`  
-- **Student B** (Digitizing the diagrams, region and FN lookup): `[Name / Roll No.]`  
-- **Student C** (Streamlit app): `[Name / Roll No.]`  
-- **Student D** (Website, report, user manual, README): `[Name / Roll No.]`  
+- **Student A** (Composition database and equivalents): Wajhi Ullah Nisar (`12-3-1-044-2022`)  
+- **Student B** (Digitizing the diagrams, region and FN lookup): Muhammad Ahmad (`12-3-1-010-2023`)  
+- **Student C** (Streamlit app): Muhammad Talha Sadiq (`12-3-1-012-2023`)  
+- **Student D** (Website, report, user manual, README): Munim Khan (`12-3-1-013-2023`)  
+- **Student E** (Verification, independent manual testing, and QA): Waleed Bin Waqar (`12-3-1-024-2023`)  
 **Date:** December 2026  
+**Project Links:** [Website](https://40enigma.github.io/stainless-steel-filler-selector/) | [Streamlit App](https://stainless-steel-filler-selector.streamlit.app/) | [GitHub](https://github.com/40enigma/stainless-steel-filler-selector)
 
 ---
 

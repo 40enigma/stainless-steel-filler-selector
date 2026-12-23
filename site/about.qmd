@@ -4,14 +4,18 @@ title: "Team, Data Provenance & References"
 
 ## Group 4 Team Roles (MME-429(L) Materials Engineering Lab-VI)
 
-Roles follow Group 4 Section 2 of the MME-429(L) Open-Ended Lab manual verbatim:
+**Submitted to:** Dr. Muhammad Tauseef Tanvir / Dr. Zafar Iqbal  
+**Lab Instructors:** Adnan Mahmood & Asadullah Haider
 
-| Student | Responsibility | Member |
+Roles follow Group 4 Section 2 of the MME-429(L) Open-Ended Lab manual (with a fifth team member supporting verification, manual dry-run testing, and documentation):
+
+| Student | Responsibility | Member (Registration No.) |
 | --- | --- | --- |
-| **Student A** | Composition database and equivalents | `[Name / Roll No.]` |
-| **Student B** | Digitizing the diagrams, region and FN lookup | `[Name / Roll No.]` |
-| **Student C** | Streamlit app | `[Name / Roll No.]` |
-| **Student D** | Website, report, user manual, README | `[Name / Roll No.]` |
+| **Student A** | Composition database and equivalents | Wajhi Ullah Nisar (`12-3-1-044-2022`) |
+| **Student B** | Digitizing the diagrams, region and FN lookup | Muhammad Ahmad (`12-3-1-010-2023`) |
+| **Student C** | Streamlit app | Muhammad Talha Sadiq (`12-3-1-012-2023`) |
+| **Student D** | Website, report, user manual, README | Munim Khan (`12-3-1-013-2023`) |
+| **Student E** | Verification, independent manual testing (Part A9), and QA | Waleed Bin Waqar (`12-3-1-024-2023`) |
 
 ## Reproducibility & Data Integrity
 

@@ -23,8 +23,9 @@ Valid for standard arc-welding processes only (`SMAW`, `GTAW`, `GMAW`, `FCAW`, `
 
 ## Quick Links
 
-- **Interactive Web App:** `[Insert Streamlit Community Cloud URL from docs/2_URL.txt]`
-- **Source Repository:** `[Insert GitHub Repository URL from docs/2_URL.txt]`
+- **Interactive Web App:** [https://stainless-steel-filler-selector.streamlit.app/](https://stainless-steel-filler-selector.streamlit.app/)
+- **Source Repository:** [https://github.com/40enigma/stainless-steel-filler-selector](https://github.com/40enigma/stainless-steel-filler-selector)
+- **Project Website:** [https://40enigma.github.io/stainless-steel-filler-selector/](https://40enigma.github.io/stainless-steel-filler-selector/)
 - **Theory & Equations:** [theory.qmd](theory.qmd)
 - **Validation & Case Studies:** [results.qmd](results.qmd)
 - **Team & Citations:** [about.qmd](about.qmd)
