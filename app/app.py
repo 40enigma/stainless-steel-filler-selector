@@ -97,11 +97,11 @@ st.markdown(
       }
       .risk-card {
         border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px;
-        background: #ffffff; margin-bottom: 10px;
+        background: #ffffff; color: #0f172a; margin-bottom: 10px;
       }
       .footer-cite {
         margin-top: 28px; padding-top: 12px; border-top: 1px solid #cbd5e1;
-        font-size: 0.82rem; color: #475569;
+        font-size: 0.82rem; color: inherit; opacity: 0.82;
       }
       .eq-card {
         border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px;
@@ -437,8 +437,15 @@ def main() -> None:
     # Top KPI Strip (Status explicitly in words)
     # -----------------------------------------------------------------------
     fn_disp = f"{wrc_res['fn']:.1f} FN" if (wrc_res["in_bounds"] and wrc_res["fn"] is not None) else "Out of bounds"
+    # Keep KPI card crisp without truncation while showing full phase name underneath
+    if "(" in weld_region and weld_region.endswith(")"):
+        reg_full, reg_code = weld_region.rsplit("(", 1)
+        reg_short = reg_code[:-1].strip()
+        reg_sub = reg_full.strip()
+    else:
+        reg_short, reg_sub = weld_region, ""
     k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Schaeffler Region", weld_region)
+    k1.metric("Schaeffler Region", reg_short, reg_sub if reg_sub else None)
     k2.metric("WRC-1992 Ferrite", fn_disp, f"Mode {wrc_res['mode']}" if wrc_res["in_bounds"] else "Check Schaeffler")
     k3.metric("Dilution", f"{dilution_pct:.1f}%", "In 20–40% band" if 20 <= dilution_pct <= 40 else "Outside 20–40%")
     k4.metric("Recommended Filler", rec_res["recommended_filler"], "Best match" if fl_choice == rec_res["recommended_filler"] else f"Selected: {fl_choice}")
@@ -466,15 +473,17 @@ def main() -> None:
         with c_s:
             st.markdown("##### Schaeffler (1949)")
             sc1, sc2 = st.columns(2)
-            sc1.metric("Weld Cr_eq (Schaeffler)", f"{weld_s[0]:.2f} wt% eq.")
-            sc2.metric("Weld Ni_eq (Schaeffler)", f"{weld_s[1]:.2f} wt% eq.")
-            st.latex(r"Cr_{eq} = Cr + Mo + 1.5\,Si + 0.5\,Nb \qquad Ni_{eq} = Ni + 30\,C + 0.5\,Mn")
+            sc1.metric("Weld Cr_eq (wt% eq.)", f"{weld_s[0]:.2f}")
+            sc2.metric("Weld Ni_eq (wt% eq.)", f"{weld_s[1]:.2f}")
+            st.latex(r"Cr_{eq} = Cr + Mo + 1.5\,Si + 0.5\,Nb")
+            st.latex(r"Ni_{eq} = Ni + 30\,C + 0.5\,Mn")
         with c_w:
             st.markdown("##### WRC-1992 (Kotecki & Siewert, 1992)")
             wc1, wc2 = st.columns(2)
-            wc1.metric("Weld Cr_eq (WRC-1992)", f"{weld_w[0]:.2f} wt% eq.")
-            wc2.metric("Weld Ni_eq (WRC-1992)", f"{weld_w[1]:.2f} wt% eq.")
-            st.latex(r"Cr_{eq} = Cr + Mo + 0.7\,Nb \qquad Ni_{eq} = Ni + 35\,C + 20\,N + 0.25\,Cu")
+            wc1.metric("Weld Cr_eq (wt% eq.)", f"{weld_w[0]:.2f}")
+            wc2.metric("Weld Ni_eq (wt% eq.)", f"{weld_w[1]:.2f}")
+            st.latex(r"Cr_{eq} = Cr + Mo + 0.7\,Nb")
+            st.latex(r"Ni_{eq} = Ni + 35\,C + 20\,N + 0.25\,Cu")
 
         st.dataframe(eq_table, hide_index=True, width="stretch")
 
@@ -522,7 +531,7 @@ def main() -> None:
             dilution_pct=dilution_pct,
             weld_region=weld_region,
         )
-        st.plotly_chart(fig_sch, width="stretch")
+        st.plotly_chart(fig_sch, theme=None, width="stretch")
         st.caption("Caption: Adapted from Schaeffler (1949), *Metal Progress*, 56(11), 680–680B. Programmatically redrawn from digitized polygon vertices.")
 
     # Output 3: WRC-1992 Diagram
@@ -531,7 +540,7 @@ def main() -> None:
         wc_a, wc_b, wc_c = st.columns(3)
         wc_a.metric("Predicted Ferrite Number", fn_disp)
         wc_b.metric("Solidification Mode", f"Mode {wrc_res['mode']}" if wrc_res["in_bounds"] else "Outside bounds")
-        wc_c.metric("Cr_eq / Ni_eq Ratio", f"{wrc_res['ratio']:.2f} (dimensionless)")
+        wc_c.metric("Cr_eq / Ni_eq Ratio (dimensionless)", f"{wrc_res['ratio']:.2f}")
 
         if not wrc_res["in_bounds"]:
             st.warning(wrc_res["note"])
@@ -553,7 +562,7 @@ def main() -> None:
             dilution_pct=dilution_pct,
             wrc_result=wrc_res,
         )
-        st.plotly_chart(fig_wrc, width="stretch")
+        st.plotly_chart(fig_wrc, theme=None, width="stretch")
         st.caption("Caption: Adapted from Kotecki & Siewert (1992), *Welding Journal*, 71(5), 171s–178s. Programmatically redrawn from digitized iso-FN and solidification boundary coordinates.")
 
     # Output 4: Dilution Explorer
@@ -579,7 +588,7 @@ def main() -> None:
             fn_max=fn_max,
             filler_label=fl_choice,
         )
-        st.plotly_chart(fig_dil, width="stretch")
+        st.plotly_chart(fig_dil, theme=None, width="stretch")
         with st.expander("View Dilution Sweep Table (0%–100% in 5% steps)"):
             disp_sw = sweep_res["sweep_df"][sweep_res["sweep_df"]["dilution_pct"] % 5 == 0].copy()
             disp_sw["fn_pred"] = disp_sw["fn_pred"].apply(lambda v: f"{v:.1f} FN" if pd.notna(v) else "Out of bounds")
@@ -628,7 +637,7 @@ def main() -> None:
                 st.markdown(
                     f"""
                     <div class="risk-card">
-                      <div style="font-weight:700;font-size:1.0rem;margin-bottom:6px;">{item.hazard}</div>
+                      <div style="font-weight:700;font-size:1.0rem;color:#0f172a;margin-bottom:6px;">{item.hazard}</div>
                       <div style="margin-bottom:8px;">{_badge_html(item.status, item.headline)}</div>
                       <div style="font-size:0.90rem;color:#334155;">{item.explanation}</div>
                     </div>

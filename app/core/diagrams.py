@@ -296,6 +296,7 @@ def plot_schaeffler_plotly(
             marker=dict(size=10, color="#0072B2", symbol="square", line=dict(color="white", width=1)),
             text=[base1_label],
             textposition="top center",
+            textfont=dict(color="#0f172a", size=10.5),
             name=f"Base 1: {base1_label}",
             hovertemplate=f"Base 1 ({base1_label})<br>Cr_eq: %{{x:.2f}}<br>Ni_eq: %{{y:.2f}}<extra></extra>",
         )
@@ -308,6 +309,7 @@ def plot_schaeffler_plotly(
             marker=dict(size=10, color="#009E73", symbol="triangle-up", line=dict(color="white", width=1)),
             text=[base2_label],
             textposition="top center",
+            textfont=dict(color="#0f172a", size=10.5),
             name=f"Base 2: {base2_label}",
             hovertemplate=f"Base 2 ({base2_label})<br>Cr_eq: %{{x:.2f}}<br>Ni_eq: %{{y:.2f}}<extra></extra>",
         )
@@ -330,6 +332,7 @@ def plot_schaeffler_plotly(
             marker=dict(size=11, color="#CC79A7", symbol="hexagon", line=dict(color="white", width=1)),
             text=[filler_label],
             textposition="top right",
+            textfont=dict(color="#0f172a", size=10.5),
             name=f"Filler: {filler_label}",
             hovertemplate=f"Filler ({filler_label})<br>Cr_eq: %{{x:.2f}}<br>Ni_eq: %{{y:.2f}}<extra></extra>",
         )
@@ -342,6 +345,7 @@ def plot_schaeffler_plotly(
             marker=dict(size=15, color="#D55E00", symbol="star", line=dict(color="#0f172a", width=1.2)),
             text=[f"Weld ({dilution_pct:.0f}%)"],
             textposition="bottom right",
+            textfont=dict(color="#0f172a", size=11),
             name=f"Weld Metal ({weld_region})",
             hovertemplate=(
                 f"Weld Metal @ {dilution_pct:.1f}% dilution<br>"
@@ -365,13 +369,15 @@ def plot_schaeffler_plotly(
     )
 
     fig.update_layout(
-        title=f"Schaeffler (1949) Constitution Diagram — Weld Region: {weld_region}",
+        title=dict(text=f"Schaeffler (1949) Constitution Diagram — Weld Region: {weld_region}", font=dict(color="#0f172a")),
+        font=dict(color="#0f172a"),
         xaxis=dict(
             title="Chromium Equivalent, Cr_eq = Cr + Mo + 1.5 Si + 0.5 Nb (wt% eq.)",
             range=[0, 40],
             dtick=5,
             gridcolor="rgba(148,163,184,0.3)",
             zeroline=False,
+            color="#0f172a",
         ),
         yaxis=dict(
             title="Nickel Equivalent, Ni_eq = Ni + 30 C + 0.5 Mn (wt% eq.)",
@@ -379,11 +385,13 @@ def plot_schaeffler_plotly(
             dtick=5,
             gridcolor="rgba(148,163,184,0.3)",
             zeroline=False,
+            color="#0f172a",
         ),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.28, xanchor="center", x=0.5, font=dict(size=10)),
+        legend=dict(orientation="h", yanchor="bottom", y=-0.28, xanchor="center", x=0.5, font=dict(size=10, color="#0f172a")),
         margin=dict(l=60, r=25, t=55, b=95),
         height=520,
         plot_bgcolor="white",
+        paper_bgcolor="white",
     )
     return fig
 
@@ -505,6 +513,7 @@ def plot_wrc1992_plotly(
                     marker=dict(size=10, color=color, symbol=sym, line=dict(color="white", width=1)),
                     text=[lbl],
                     textposition="top center",
+                    textfont=dict(color="#0f172a", size=10.5),
                     name=lbl,
                     hovertemplate=f"{lbl}<br>Cr_eq: %{{x:.2f}}<br>Ni_eq: %{{y:.2f}}<extra></extra>",
                 )
@@ -519,6 +528,7 @@ def plot_wrc1992_plotly(
                 marker=dict(size=15, color="#D55E00", symbol="star", line=dict(color="#0f172a", width=1.2)),
                 text=[f"Weld ({fn_txt})"],
                 textposition="bottom right",
+                textfont=dict(color="#0f172a", size=11),
                 name=f"Weld Metal ({fn_txt}, {mode_txt})",
                 hovertemplate=(
                     f"Weld @ {dilution_pct:.1f}%<br>{fn_txt}, Mode {mode_txt}<br>"
@@ -530,8 +540,8 @@ def plot_wrc1992_plotly(
         fig.add_annotation(
             xref="paper",
             yref="paper",
-            x=0.03,
-            y=0.95,
+            x=0.02,
+            y=0.98,
             text=(
                 f"Weld point ({weld_pt[0]:.2f}, {weld_pt[1]:.2f}) is OUTSIDE WRC-1992 bounds<br>"
                 "Check Schaeffler diagram for martensite risk."
@@ -566,23 +576,27 @@ def plot_wrc1992_plotly(
         else "WRC-1992 Constitution Diagram — Weld: Outside bounds (check Schaeffler)"
     )
     fig.update_layout(
-        title=title_txt,
+        title=dict(text=title_txt, font=dict(color="#0f172a")),
+        font=dict(color="#0f172a"),
         xaxis=dict(
             title="Chromium Equivalent, Cr_eq = Cr + Mo + 0.7 Nb (wt% eq.)",
             range=[17, 31],
             dtick=1,
             gridcolor="rgba(148,163,184,0.25)",
+            color="#0f172a",
         ),
         yaxis=dict(
             title="Nickel Equivalent, Ni_eq = Ni + 35 C + 20 N + 0.25 Cu (wt% eq.)",
             range=[9, 18],
             dtick=1,
             gridcolor="rgba(148,163,184,0.25)",
+            color="#0f172a",
         ),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.26, xanchor="center", x=0.5, font=dict(size=10)),
+        legend=dict(orientation="h", yanchor="bottom", y=-0.26, xanchor="center", x=0.5, font=dict(size=10, color="#0f172a")),
         margin=dict(l=60, r=25, t=55, b=90),
         height=520,
         plot_bgcolor="white",
+        paper_bgcolor="white",
     )
     return fig
 
@@ -606,6 +620,7 @@ def plot_dilution_plotly(
         line_width=0,
         annotation_text="Typical Arc-Welding Band (20–40%)",
         annotation_position="top left",
+        annotation_yshift=-6,
         annotation_font=dict(size=9, color="#1d4ed8"),
     )
 
@@ -636,8 +651,9 @@ def plot_dilution_plotly(
             line_color="#b91c1c",
             line_width=1.8,
             line_dash="dash",
-            annotation_text=f"Martensite starts ({m_onset:.0f}%)",
+            annotation_text=f"Martensite starts ({m_onset:.1f}%)",
             annotation_position="bottom right",
+            annotation_yshift=12,
             annotation_font=dict(size=9, color="#991b1b"),
         )
 
@@ -680,18 +696,21 @@ def plot_dilution_plotly(
         line_width=2.2,
         annotation_text=f"Selected D = {current_dilution_pct:.1f}%",
         annotation_position="top",
-        annotation_font=dict(size=10, color="#9a3412"),
+        annotation_yshift=18,
+        annotation_font=dict(size=10, color="#c2410c"),
     )
 
     y_max = max(25.0, fn_max + 8.0, float(in_df["fn_pred"].max()) * 1.12 if not in_df.empty else 25.0)
     fig.update_layout(
-        title=f"Dilution Explorer — Predicted FN vs. Dilution (%) using {filler_label}",
-        xaxis=dict(title="Base-Metal Dilution (%)", range=[0, 100], dtick=10, gridcolor="rgba(148,163,184,0.25)"),
-        yaxis=dict(title="Predicted Ferrite Number (FN)", range=[-2.5 if not oob_df.empty else 0, y_max], gridcolor="rgba(148,163,184,0.25)"),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.24, xanchor="center", x=0.5),
-        margin=dict(l=60, r=25, t=55, b=80),
-        height=440,
+        title=dict(text=f"Dilution Explorer — Predicted FN vs. Dilution (%) using {filler_label}", font=dict(color="#0f172a")),
+        font=dict(color="#0f172a"),
+        xaxis=dict(title="Base-Metal Dilution (%)", range=[0, 100], dtick=10, gridcolor="rgba(148,163,184,0.25)", color="#0f172a"),
+        yaxis=dict(title="Predicted Ferrite Number (FN)", range=[-2.5 if not oob_df.empty else 0, y_max], gridcolor="rgba(148,163,184,0.25)", color="#0f172a"),
+        legend=dict(orientation="h", yanchor="bottom", y=-0.24, xanchor="center", x=0.5, font=dict(size=10, color="#0f172a")),
+        margin=dict(l=60, r=25, t=78, b=80),
+        height=450,
         plot_bgcolor="white",
+        paper_bgcolor="white",
     )
     return fig
 

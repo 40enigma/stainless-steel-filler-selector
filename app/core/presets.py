@@ -153,7 +153,8 @@ def generate_markdown_report(
 
     lines += [f"## 4. Metallurgical Risk Assessment (Overall: {risk.overall_status})", ""]
     for item in risk.items:
-        lines.append(f"- **{item.hazard} — {item.status} ({item.headline}):** {item.explanation}")
+        label = item.headline if item.status in item.headline else f"{item.status} ({item.headline})"
+        lines.append(f"- **{item.hazard} — {label}:** {item.explanation}")
     lines.append("")
 
     lines += ["## 5. Limitations", "", LIMITATIONS_TEXT, ""]
